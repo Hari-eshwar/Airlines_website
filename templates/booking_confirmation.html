@@ -96,18 +96,35 @@
         }
 
         /* Responsive Design */
+        @media (max-width: 600px) {
+            .navbar { flex-direction: column; padding: 8px 10px; }
+            .navbar h1 { font-size: 16px; margin: 5px 0; }
+            .navbar div { font-size: 12px; }
+            .confirmation-container { 
+                max-width: 100%;
+                padding: 10px;
+                margin: 10px auto;
+                border-radius: 6px;
+            }
+            .confirmation-container h1 { font-size: 1.2rem; margin-bottom: 15px; }
+            .confirmation-container p { font-size: 14px; margin: 6px 0; }
+            .button-group { margin-top: 20px; }
+            .btn { padding: 8px 12px; margin: 3px; font-size: 12px; }
+            .admin-icon { width: 36px; height: 36px; left: 6px; bottom: 6px; }
+            .admin-icon svg { width: 20px; height: 20px; }
+        }
         @media (max-width: 768px) {
+            .navbar { padding: 6px 12px; }
             .confirmation-container {
                 max-width: 98vw;
                 padding: 12px;
                 margin: 15px auto;
             }
-            .navbar { padding: 6px 12px;}
-            .admin-icon { width:42px; height:42px; left:8px; bottom:8px;}
+            .admin-icon { width: 42px; height: 42px; left: 8px; bottom: 8px; }
         }
         @media (min-width: 769px) and (max-width: 1024px) {
-            .confirmation-container { max-width: 90vw;}
-            .admin-icon { width:46px; height:46px;}
+            .confirmation-container { max-width: 90vw; }
+            .admin-icon { width: 46px; height: 46px; }
         }
     </style>
 </head>
@@ -116,8 +133,8 @@
     <div class="navbar">
         <h1>Flight Booking</h1>
         <div>
-            {% if session.get('user_id') %}
-                <span>Welcome, {{ user['full_name'] }}</span>
+            {% if current_user %}
+                <span>Welcome, {{ current_user['full_name'] }}</span>
             {% else %}
                 <a href="{{ url_for('login') }}" style="color:white; text-decoration:none;">Login</a>
                 |
@@ -138,8 +155,10 @@
         <p>Thank you for booking with us.</p>
         {% if booking %}
             <p><strong>Flight:</strong> {{ booking['flight_no'] }}</p>
-            <p><strong>Date:</strong> {{ booking['date'] }}</p>
-            <p><strong>Seat:</strong> {{ booking['seat'] }}</p>
+            <p><strong>From:</strong> {{ booking['origin'] }}</p>
+            <p><strong>To:</strong> {{ booking['destination'] }}</p>
+            <p><strong>Departure:</strong> {{ booking['departure'] }}</p>
+            <p><strong>Seat:</strong> {{ booking['seat_number'] or 'N/A' }}</p>
         {% endif %}
 
         <div class="button-group">

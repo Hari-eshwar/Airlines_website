@@ -14,16 +14,16 @@
     h1 { text-align:center; margin-bottom:30px; }
     table { width:100%; border-collapse:collapse; background:rgba(255,255,255,0.05); border-radius:10px; overflow:hidden;}
     th,td { padding:14px; text-align:center; }
-    th { background:linear-gradient(to right,#66c9f7,#4a4a4b); color:white; font-size:1rem; }
+    th { background:linear-gradient(to right,#0f1113,#4a4a4b); color:white; font-size:1rem; }
     tr:nth-child(even) { background:rgba(255,255,255,0.03); }
     tr:hover { background:rgba(255,255,255,0.1); transition:background 0.3s ease; }
     a.book-btn { display:inline-block; padding:8px 12px; background:#3c3e3f; color:white; border-radius:6px; text-decoration:none; font-weight:bold; transition:all 0.3s; }
-    a.book-btn:hover { background:#66c9f7; color:black; transform:translateY(-2px); }
+    a.book-btn:hover { background:#282d30; color:black; transform:translateY(-2px); }
     .no-results { text-align:center; margin-top:40px; font-size:1.2rem; }
     .user-area { position:absolute; top:16px; right:16px; }
-    .user-btn { background:rgba(2,136,209,0.9); border-radius:24px; width:44px; height:44px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+    .user-btn { background:rgba(19, 22, 24, 0.9); border-radius:24px; width:44px; height:44px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
     .user-dropdown { display:none; position:absolute; right:0; top:56px; background:rgba(0,0,0,0.85); width:320px; border-radius:8px; padding:12px; }
-    .user-dropdown a { color:#66c9f7; text-decoration:none; display:block; margin:8px 0; }
+    .user-dropdown a { color:#6f8894; text-decoration:none; display:block; margin:8px 0; }
 
     /* Admin Icon - Bottom Left */
     .admin-icon {
@@ -44,7 +44,7 @@
     }
     .admin-icon:hover {
       background: rgb(12, 12, 12);
-      transform: scale(1.1);
+      transform: scale(1.1);                                                                                
     }
     .admin-icon svg {
       width: 28px;
@@ -61,19 +61,31 @@
       font-size: 12px;
     }
     /* Responsive Design */
+    @media (max-width: 600px) {
+      .container { padding: 8px; max-width: 100%; margin-top: 8px; }
+      h1 { font-size: 1.2rem; margin-bottom: 12px; }
+      th, td { padding: 6px; font-size: 0.85rem; }
+      .book-btn { padding: 6px 10px; font-size: 11px; }
+      .user-area { top: 4px; right: 4px; }
+      .user-btn { width: 32px; height: 32px; font-size: 11px; }
+      .user-dropdown { width: 85vw; top: 36px; }
+      .admin-icon { width: 36px; height: 36px; left: 6px; bottom: 6px; }
+      .admin-icon svg { width: 22px; height: 22px; }
+      .owner-credit { font-size: 9px; padding: 3px 6px; bottom: 50px; }
+    }
     @media (max-width: 768px) {
-      .container { padding:10px; max-width:98vw; margin-top:10px;}
-      h1 { font-size:1.4rem; margin-bottom:15px;}
-      th,td { padding:7px; font-size:0.95rem; }
-      .user-area { top:6px; right:6px;}
-      .user-btn { width:32px; height:32px; }
-      .user-dropdown { width:90vw; }
-      .admin-icon { width:42px; height:42px; left:8px; bottom:8px;}
-      .owner-credit { font-size:10px; padding: 4px 8px; }
+      .container { padding: 10px; max-width: 98vw; margin-top: 10px; }
+      h1 { font-size: 1.4rem; margin-bottom: 15px; }
+      th, td { padding: 7px; font-size: 0.95rem; }
+      .user-area { top: 6px; right: 6px; }
+      .user-btn { width: 32px; height: 32px; }
+      .user-dropdown { width: 90vw; }
+      .admin-icon { width: 42px; height: 42px; left: 8px; bottom: 8px; }
+      .owner-credit { font-size: 10px; padding: 4px 8px; }
     }
     @media (min-width: 769px) and (max-width: 1024px) {
-      .container { max-width:92vw;}
-      .admin-icon { width:46px; height:46px;}
+      .container { max-width: 92vw; }
+      .admin-icon { width: 46px; height: 46px; }
     }
   </style>
 </head>

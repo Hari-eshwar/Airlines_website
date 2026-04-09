@@ -4,11 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login | CloudSky</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Josefin Sans', sans-serif;
             color: white;
             overflow: hidden;
         }
@@ -30,7 +33,7 @@
         }
         h1 {
             text-align: center;
-            color: #4fc3f7;
+            color: #f2f5f7;
             margin-bottom: 30px;
         }
         .form-group {
@@ -82,15 +85,22 @@
             font-weight: 500;
             box-shadow: 0 0 10px rgba(0,0,0,0.5);
         }
-        
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .login-container { max-width: 100%; margin: 12px auto; padding: 12px; }
+            h1 { font-size: 1.3rem; }
+            .form-group { margin-bottom: 15px; }
+            input { padding: 10px; font-size: 14px; }
+            button { padding: 12px; font-size: 14px; }
+            .owner-credit { font-size: 10px; padding: 5px 10px; bottom: 8px; right: 8px; }
+        }
         @media (max-width: 768px) {
-            .login-container { max-width: 90vw; margin: 24px auto; padding:18px;}
-            h1 { font-size:1.2rem;}
-            .owner-credit { font-size:10px; padding:4px 8px;}
+            .login-container { max-width: 90vw; margin: 24px auto; padding: 18px; }
+            h1 { font-size: 1.2rem; }
+            .owner-credit { font-size: 10px; padding: 4px 8px; }
         }
         @media (min-width: 769px) and (max-width: 1024px) {
-            .login-container { max-width: 70vw;}
-            
+            .login-container { max-width: 85vw; }
         }
     </style>
 </head>

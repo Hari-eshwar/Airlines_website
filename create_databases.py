@@ -40,7 +40,11 @@ def initialize_flights_db():
     cities = ['Bangalore', 'London', 'Paris', 'Tokyo', 'Dubai', 'Delhi', 'New York', 'Bangkok', 'Malasiya', 'Melbourne', 'Moscow', 'Jerusalem', 'Madrid', 'Rome', 'Amsterdam', 'Riyadh', 'Singapore', 'AbuDhabi', 'Wellington', 'Budapest']
     airlines = ['CloudSky', 'Global Airways', 'AirNova', 'AirIndia']
 
-    start_date = datetime(2025,12,1,0,0,0)
+    today = datetime.now().date()
+    if today.month == 12:
+        start_date = datetime(today.year + 1, 1, 1, 0, 0, 0)
+    else:
+        start_date = datetime(today.year, today.month + 1, 1, 0, 0, 0)
     total_flights = 365
     flight_log = []
 

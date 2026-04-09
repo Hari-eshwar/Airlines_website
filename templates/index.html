@@ -95,6 +95,51 @@
         }
 
         /* Media Queries for Responsive Design */
+        @media (max-width: 600px) {
+            .container-card {
+                max-width: 100%;
+                padding: 16px;
+                margin: 10px;
+                border-radius: 10px;
+            }
+
+            h1 {
+                font-size: 1.5rem !important;
+            }
+
+            .custom-button {
+                padding: 10px 14px;
+                font-size: 13px;
+                width: 100%;
+                margin: 4px 0;
+            }
+
+            .space-x-4 {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .admin-icon {
+                width: 36px;
+                height: 36px;
+                bottom: 8px;
+                left: 8px;
+            }
+
+            .admin-icon svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .owner-credit {
+                font-size: 9px;
+                padding: 3px 6px;
+                bottom: 6px;
+                right: 6px;
+            }
+        }
+
         @media (max-width: 768px) {
             .container-card {
                 max-width: 90%;

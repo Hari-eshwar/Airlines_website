@@ -112,19 +112,38 @@
       height: 28px;
       fill: white;
     }
+    @media (max-width: 600px) {
+      .booking-wrapper { padding: 6px 0; }
+      .booking-container { padding: 10px; max-width: 99vw; margin: 0 auto; }
+      h1 { font-size: 1.1rem; margin-bottom: 10px; }
+      label { font-size: 13px; }
+      input { padding: 8px; font-size: 13px; width: 96%; }
+      .seat { width: 28px; height: 28px; line-height: 28px; font-size: 11px; margin: 4px; }
+      .seat-grid { margin-top: 15px; }
+      .payment-section { margin-top: 20px; padding-top: 15px; }
+      .payment-section h3 { font-size: 1rem; }
+      button { padding: 10px; font-size: 13px; margin-top: 15px; }
+      .user-area { top: 6px; right: 6px; }
+      .user-btn { width: 32px; height: 32px; font-size: 12px; }
+      .user-dropdown { width: 85vw; top: 40px; }
+      .admin-icon { width: 36px; height: 36px; left: 6px; bottom: 6px; }
+      .admin-icon svg { width: 20px; height: 20px; }
+      .owner-credit { font-size: 9px; padding: 3px 6px; }
+    }
     @media (max-width: 768px) {
-      .booking-wrapper { padding: 10px 0; min-height: unset;}
+      .booking-wrapper { padding: 10px 0; min-height: unset; }
       .booking-container { padding: 12px; max-width: 99vw; }
-      h1 { font-size:1.2rem; margin-bottom:12px; }
-      .seat { width:30px; height:30px; line-height:30px; font-size:12px;}
-      .user-area { top:6px; right:6px; }
-      .user-btn { width:32px; height:32px;}
-      .user-dropdown { width:90vw;}
-      .admin-icon { width:42px; height:42px; left:8px; bottom:8px;}
-      .owner-credit { font-size:10px; padding:4px 8px; }
+      h1 { font-size: 1.2rem; margin-bottom: 12px; }
+      .seat { width: 30px; height: 30px; line-height: 30px; font-size: 12px; }
+      .user-area { top: 6px; right: 6px; }
+      .user-btn { width: 32px; height: 32px; }
+      .user-dropdown { width: 90vw; }
+      .admin-icon { width: 42px; height: 42px; left: 8px; bottom: 8px; }
+      .owner-credit { font-size: 10px; padding: 4px 8px; }
     }
     @media (min-width: 769px) and (max-width: 1024px) {
-      .admin-icon { width:46px; height:46px;}
+      .booking-container { max-width: 90vw; }
+      .admin-icon { width: 46px; height: 46px; }
     }
   </style>
 </head>
@@ -207,12 +226,13 @@
             <div class="row">
               {% for col in range(1, 7) %}
                 {% set seat = 'R' ~ row ~ 'C' ~ col %}
-                <div class="seat {% if seat in booked_seats %}booked{% endif %} {% if seat == selected_seat %}selected{% endif %}" data-seat="{{ seat }}">{{ seat }}</div>
+                {% set is_booked = seat in (booked_seats or []) %}
+                <div class="seat {% if is_booked %}booked{% endif %} {% if seat == selected_seat %}selected{% endif %}" data-seat="{{ seat }}">{{ seat }}</div>
               {% endfor %}
             </div>
           {% endfor %}
         </div>
-        <input type="hidden" name="selected_seat" id="selected_seat">
+        <input type="hidden" name="seat_number" id="seat_number" required>
 
         <div class="payment-section">
           <h3>Payment Information</h3>
@@ -276,13 +296,23 @@
 
     // Seat selection
     const seats = document.querySelectorAll('.seat:not(.booked)');
-    const seatInput = document.getElementById('selected_seat');
+    const seatInput = document.getElementById('seat_number');
+    const form = document.querySelector('form');
+    
     seats.forEach(seat => {
       seat.addEventListener('click', () => {
         seats.forEach(s => s.classList.remove('selected'));
         seat.classList.add('selected');
         seatInput.value = seat.getAttribute('data-seat');
       });
+    });
+    
+    // Form validation to ensure seat is selected
+    form.addEventListener('submit', (e) => {
+      if (!seatInput.value) {
+        e.preventDefault();
+        alert('Please select a seat before confirming your booking');
+      }
     });
 
     // Dropdown toggle

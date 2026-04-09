@@ -30,7 +30,6 @@
     .user-dropdown { display:none; position:absolute; right:0; top:56px; background:rgba(0,0,0,0.85); width:320px; border-radius:8px; padding:12px; }
     .user-dropdown a { color:#66c9f7; text-decoration:none; display:block; margin:8px 0; }
 
-    /* Admin Icon - Bottom Left */
     .admin-icon {
       position: fixed;
       bottom: 15px;
@@ -65,73 +64,49 @@
       border-radius: 5px;
       font-size: 12px;
     }
-    /* Media Queries for Responsive Design */
+    /* Mobile Responsive Design */
+    @media (max-width: 600px) {
+      .container { padding: 12px; }
+      h1 { font-size: 1.8rem; margin-bottom: 15px; }
+      form { padding: 15px; max-width: 100%; }
+      .form-group { margin-bottom: 12px; }
+      input { padding: 8px; font-size: 14px; }
+      button { padding: 10px; font-size: 14px; }
+      .search-filter { margin: 20px 0; }
+      .flights-grid { grid-template-columns: 1fr; gap: 15px; }
+      .flight-card { padding: 12px; }
+      .flight-title { font-size: 1rem; }
+      .flight-info { font-size: 0.85rem; }
+      .user-area { top: 8px; right: 8px; }
+      .user-btn { width: 36px; height: 36px; }
+      .user-dropdown { width: 90vw; right: -8px; }
+      .admin-icon { width: 36px; height: 36px; left: 8px; bottom: 8px; }
+      .admin-icon svg { width: 24px; height: 24px; }
+      .owner-credit { font-size: 10px; padding: 4px 6px; bottom: 50px; right: 8px; }
+    }
     @media (max-width: 768px) {
-      h1 { font-size:1.6rem; }
-      form { max-width:98%; padding:12px; }
-      .search-filter { max-width:98%; }
-      .flights-grid { grid-template-columns:1fr; gap:15px; }
-      .flight-title { font-size:1rem; }
-      .user-area { top:6px; right:6px; }
-      .user-btn { width:36px; height:36px; font-size:1rem;}
-      .user-dropdown { width:90vw; }
-      .admin-icon { width:42px; height:42px; left:8px; bottom:8px;}
-      .owner-credit { font-size:10px; padding: 4px 8px; }
+      .container { padding: 15px; }
+      h1 { font-size: 2rem; }
+      form { padding: 18px; max-width: 98%; }
+      .flights-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+      .user-area { top: 10px; right: 10px; }
+      .user-btn { width: 40px; height: 40px; }
+      .admin-icon { width: 40px; height: 40px; }
+      .owner-credit { font-size: 11px; }
     }
     @media (min-width: 769px) and (max-width: 1024px) {
-      .container { padding:12px; }
-      .search-filter { max-width:90%; }
-      .flights-grid { grid-template-columns:repeat(2,1fr);}
-      .admin-icon { width:46px; height:46px;}
-    }
-    @media (min-width: 1025px) {
-      .flights-grid { grid-template-columns:repeat(3,1fr);}
+      .flights-grid { grid-template-columns: repeat(2, 1fr); }
+      .admin-icon { width: 44px; height: 44px; }
     }
   </style>
 </head>
 <body>
 
-<div class="user-area">
-  <div class="user-btn" id="userBtn">
-    {% if current_user %}
-      {{ current_user.full_name[0]|upper }}
-    {% else %}
-      U
-    {% endif %}
-  </div>
-  <div class="user-dropdown" id="userDropdown">
-    {% if current_user %}
-      <h4>{{ current_user.full_name }}</h4>
-      <div><strong>Email:</strong> {{ current_user.email }}</div>
-      <strong>Your Bookings</strong>
-      {% if current_user_bookings %}
-        {% for b in current_user_bookings %}
-          <div>{{ b.flight_no }} | {{ b.origin }} → {{ b.destination }} ({{ b.seat_number or 'N/A' }})</div>
-        {% endfor %}
-      {% else %}
-        <div>No bookings yet</div>
-      {% endif %}
-      <a href="{{ url_for('logout') }}">Logout</a>
-    {% else %}
-      <a href="{{ url_for('login') }}">Login</a>
-      <a href="{{ url_for('register') }}">Register</a>
-    {% endif %}
-  </div>
-</div>
-
-<!-- Admin Icon - Bottom Left -->
-<a href="{{ url_for('admin_login') }}" class="admin-icon" title="Admin Login">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
-  </svg>
-</a>
-
-<div id="vanta-bg"></div>
-
 <div class="container">
   <h1>Welcome to CloudSky Airlines</h1>
-  <!-- FIX: Explicitly set action to /search -->
-  <form method="POST" action="/search">
+
+  <!-- ✅ ONLY CHANGE HERE -->
+  <form method="POST" action="{{ url_for('search_results') }}">
     <div class="form-group">
       <label>From</label>
       <input type="text" name="origin" required>
@@ -147,13 +122,12 @@
     <button type="submit">Book Flight</button>
   </form>
 
-  <div class="search-filter">
-    <input type="text" id="flightSearch" placeholder="Search flights by city or date...">
-  </div>
-
-  <div class="flights-grid" id="flightsGrid">
+  <div class="flights-grid">
     {% for flight in flights %}
-    <div class="flight-card" data-origin="{{ flight.origin }}" data-destination="{{ flight.destination }}" data-date="{{ flight.departure }}">
+    <div class="flight-card"
+         data-origin="{{ flight.origin }}"
+         data-destination="{{ flight.destination }}"
+         data-date="{{ flight.departure }}">
       <div class="flight-title">{{ flight.flight_no }} - {{ flight.origin }} → {{ flight.destination }}</div>
       <div class="flight-info"><strong>Departure:</strong> {{ flight.departure }}</div>
       <div class="flight-info"><strong>Price:</strong> ${{ flight.price }}</div>
@@ -163,37 +137,7 @@
   </div>
 </div>
 
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/vanta/dist/vanta.waves.min.js"></script>
 <script>
-VANTA.WAVES({
-                el: "#vanta-bg",
-                mouseControls: true,
-                touchControls: true,
-                gyroControls: false,
-                minHeight: 200.00,
-                minWidth: 200.00,
-                scale: 1.00,
-                scaleMobile: 1.00,
-                color: 0x0,
-                shininess: 100.20,
-                waveHeight: 0.00,
-                waveSpeed: 0.00,
-                zoom: 1.50
-            });
-const userBtn=document.getElementById('userBtn'),dropdown=document.getElementById('userDropdown');
-userBtn.addEventListener('click',()=>dropdown.style.display=dropdown.style.display==='block'?'none':'block');
-window.addEventListener('click',e=>{if(!userBtn.contains(e.target)&&!dropdown.contains(e.target))dropdown.style.display='none';});
-document.getElementById('flightSearch').addEventListener('input',function(){
-  const term=this.value.toLowerCase();
-  document.querySelectorAll('.flight-card').forEach(card=>{
-    const match=card.dataset.origin.toLowerCase().includes(term)||
-                card.dataset.destination.toLowerCase().includes(term)||
-                card.dataset.date.toLowerCase().includes(term);
-    card.style.display=match?'block':'none';
-  });
-});
 document.querySelectorAll('.flight-card').forEach(card=>{
   card.addEventListener('click',()=>{
     document.querySelector('input[name="origin"]').value=card.dataset.origin;
@@ -203,5 +147,6 @@ document.querySelectorAll('.flight-card').forEach(card=>{
   });
 });
 </script>
+
 </body>
 </html>

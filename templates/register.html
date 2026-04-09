@@ -135,17 +135,27 @@
             fill: white;
         }
         /* Responsive Design */
+        @media (max-width: 600px) {
+            .container { max-width: 100%; margin: 12px auto; padding: 10px; }
+            h1 { font-size: 1.3rem; margin-bottom: 12px; }
+            input { padding: 8px; font-size: 13px; width: 96%; }
+            button { padding: 10px; font-size: 13px; }
+            .small { font-size: 12px; }
+            .admin-icon { width: 36px; height: 36px; left: 6px; bottom: 6px; }
+            .admin-icon svg { width: 20px; height: 20px; }
+            .owner-credit { font-size: 9px; padding: 3px 6px; }
+        }
         @media (max-width: 768px) {
             .container { max-width: 98vw; margin: 22px auto; padding: 14px; }
-            h1 { font-size:1.25rem;}
-            input { padding:7px; font-size:13px;}
-            button { padding:10px; font-size:14px;}
-            .admin-icon { width:42px; height:42px; left:8px; bottom:8px;}
-            .owner-credit { font-size:10px; padding:4px 8px;}
+            h1 { font-size: 1.25rem; }
+            input { padding: 7px; font-size: 13px; }
+            button { padding: 10px; font-size: 14px; }
+            .admin-icon { width: 42px; height: 42px; left: 8px; bottom: 8px; }
+            .owner-credit { font-size: 10px; padding: 4px 8px; }
         }
         @media (min-width: 769px) and (max-width: 1024px) {
             .container { max-width: 90vw; }
-            .admin-icon { width:46px; height:46px;}
+            .admin-icon { width: 46px; height: 46px; }
         }
     </style>
 </head>

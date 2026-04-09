@@ -15,8 +15,31 @@
     .user-area{position:absolute;top:16px;right:16px}
     .admin-icon{position:fixed;left:16px;bottom:16px;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1200;background:rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(0,0,0,0.45)}
     .admin-icon svg{width:66%;height:66%}
-    @media (max-width:900px){ .flights-table td, .flights-table th{padding:9px} }
-    @media (max-width:600px){ .container{margin:12px;padding:14px} .flights-table{font-size:0.92rem} }
+    @media (max-width: 600px) {
+      .container { margin: 8px; padding: 10px; }
+      h1 { font-size: 1.2rem; }
+      .flights-table { font-size: 0.85rem; }
+      .flights-table th, .flights-table td { padding: 6px; font-size: 12px; }
+      .book-btn { padding: 6px 10px; font-size: 12px; }
+      .user-area { top: 6px; right: 6px; }
+      .admin-icon { width: 36px; height: 36px; left: 8px; bottom: 8px; }
+      .admin-icon svg { width: 60%; height: 60%; }
+    }
+    @media (max-width: 900px) {
+      .flights-table td, .flights-table th { padding: 9px; }
+      .flights-table { font-size: 0.92rem; }
+    }
+    @media (max-width: 768px) {
+      .container { margin: 12px; padding: 14px; }
+      h1 { font-size: 1.3rem; }
+      .flights-table { font-size: 0.9rem; }
+      .flights-table th, .flights-table td { padding: 8px; }
+      .admin-icon { width: 42px; height: 42px; }
+    }
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .container { max-width: 95vw; }
+      .admin-icon { width: 46px; height: 46px; }
+    }
   </style>
 </head>
 <body>
